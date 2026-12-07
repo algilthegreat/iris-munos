@@ -18,7 +18,8 @@ const env = {
 };
 
 const run = (cmd, args, cwd = ROOT) => {
-  const r = spawnSync(cmd, args, { cwd, env, stdio: 'inherit', shell: process.platform === 'win32' });
+  // npm is a .cmd on Windows (needs a shell); git is called directly so arguments stay intact.
+  const r = spawnSync(cmd, args, { cwd, env, stdio: 'inherit', shell: cmd === 'npm' && process.platform === 'win32' });
   if (r.status !== 0) process.exit(r.status || 1);
 };
 const out = (cmd, args) => spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
@@ -34,6 +35,7 @@ run('npm', ['run', 'build']);
 // Publish out/ as the only commit of gh-pages (the branch holds the built site, not the sources).
 fs.rmSync(path.join(OUT, '.git'), { recursive: true, force: true });
 run('git', ['init', '-q', '-b', 'gh-pages'], OUT);
+run('git', ['config', 'core.autocrlf', 'false'], OUT);
 run('git', ['add', '-A'], OUT);
 run('git', ['-c', 'user.name=deploy', '-c', 'user.email=deploy@users.noreply.github.com', 'commit', '-q', '-m', `Deploy ${new Date().toISOString()}`], OUT);
 run('git', ['push', '-q', '-f', remote, 'gh-pages'], OUT);
