@@ -1,0 +1,8 @@
+WEBVTT
+
+NOTE
+[À REMPLACER] Sous-titres de l'extrait « Jojo » (2:45 → 4:15 de la vidéo YouTube, ici 0:00 → 1:30).
+Une réplique par bloc, temps au format mm:ss.ttt. Puis activer la piste dans app/creations/page.js.
+
+00:00.000 --> 00:04.000
+[À REMPLACER]

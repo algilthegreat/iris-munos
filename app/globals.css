@@ -1,0 +1,322 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Charte Iris Munos : tokens
+   ============================================================ */
+@theme {
+  --color-creme: #f4ede0;
+  --color-noir: #14110f;
+  --color-brun: #2e1b10;
+  --color-ocre: #b07830; /* grands titres >= 24px, filets, aplats uniquement */
+  --color-ocre-texte: #8a5a1f; /* liens et petit texte accentué sur crème */
+  --color-ocre-clair: #d1a15a; /* accent sur fond sombre */
+  --color-sable: #e5d8c0;
+  --color-brun-moyen: #6b4a35;
+
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', var(--font-serif-deva), 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, Georgia, serif;
+  --font-sans: var(--font-jost), 'Jost', var(--font-sans-deva), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+
+  --radius-none: 0;
+  --ease-doux: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ============================================================
+   Thèmes par page : data-theme="creme" | "sombre"
+   ============================================================ */
+:root,
+[data-theme='creme'],
+html:has(.page[data-theme='creme']) {
+  --bg: var(--color-creme);
+  --fg: var(--color-noir);
+  --fg-muted: var(--color-brun-moyen);
+  --accent: var(--color-ocre-texte); /* small text, links */
+  --accent-display: var(--color-ocre); /* big titles, rules */
+  --surface: var(--color-sable);
+  --rule: color-mix(in srgb, var(--color-noir) 18%, transparent);
+  --btn-bg: var(--color-brun);
+  --btn-fg: var(--color-creme);
+  --focus: var(--color-ocre-texte);
+}
+[data-theme='sombre'],
+html:has(.page[data-theme='sombre']) {
+  --bg: var(--color-noir);
+  --fg: var(--color-creme);
+  --fg-muted: color-mix(in srgb, var(--color-creme) 72%, var(--color-noir));
+  --accent: var(--color-ocre-clair);
+  --accent-display: var(--color-ocre-clair);
+  --surface: var(--color-brun);
+  --rule: color-mix(in srgb, var(--color-creme) 20%, transparent);
+  --btn-bg: var(--color-creme);
+  --btn-fg: var(--color-brun);
+  --focus: var(--color-ocre-clair);
+}
+
+/* The <html> element follows the current page theme (set by ThemeSync) so the
+   colour change between pages is a soft cross-fade, never a flash. */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.7s var(--ease-doux), color 0.7s var(--ease-doux);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px mobile */
+  line-height: 1.7;
+  min-height: 100dvh;
+}
+@media (min-width: 768px) {
+  body { font-size: 1.125rem; } /* 18px */
+}
+.page {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.7s var(--ease-doux), color 0.7s var(--ease-doux);
+}
+
+::selection {
+  background: var(--color-ocre);
+  color: var(--color-creme);
+}
+
+/* Focus: visible keyboard ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   Typographie
+   ============================================================ */
+.t-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 1.6rem + 6vw, 6.5rem); /* 48 -> 104 */
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.t-h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem); /* 40 -> 60 */
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 1.7rem + 1.3vw, 2.5rem); /* 32 -> 40 */
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.t-h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+.t-lede {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); /* 24 -> 30 */
+  line-height: 1.3;
+  color: var(--accent);
+  text-wrap: pretty;
+}
+.t-body {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.t-body p + p { margin-top: 1.1em; }
+.t-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.t-muted { color: var(--fg-muted); }
+.t-accent { color: var(--accent); }
+.t-accent-display { color: var(--accent-display); }
+.t-italic { font-style: italic; }
+
+/* ============================================================
+   Mise en page
+   ============================================================ */
+.wrap {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 1024px) {
+  .wrap { padding-inline: 80px; }
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+@media (min-width: 1024px) {
+  .grid-12 { column-gap: 32px; }
+}
+.section {
+  padding-block: 96px;
+}
+@media (min-width: 1024px) {
+  .section { padding-block: 160px; }
+}
+.rule { border: 0; border-top: 1px solid var(--rule); }
+.rule-accent { border: 0; border-top: 1px solid var(--accent-display); }
+
+/* ============================================================
+   Liens et boutons
+   ============================================================ */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s var(--ease-doux), color 0.3s;
+}
+.link:hover { text-decoration-color: transparent; }
+
+/* Underline that draws on hover (navigation, quiet links) */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding-bottom: 4px;
+  transition: background-size 0.45s var(--ease-doux);
+}
+.link-draw:hover,
+.link-draw[aria-current='page'] { background-size: 100% 1px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 48px;
+  padding: 0.9rem 1.75rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem; /* 13px */
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-doux), color 0.3s var(--ease-doux), border-color 0.3s, transform 0.15s;
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+.btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--accent-display); color: var(--color-noir); }
+[data-theme='creme'] .btn-primary:hover { background: var(--color-noir); color: var(--color-creme); }
+.btn-outline { border-color: currentColor; color: var(--fg); background: transparent; }
+.btn-outline:hover { background: var(--fg); color: var(--bg); }
+.btn .arrow { transition: transform 0.3s var(--ease-doux); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.tag {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+button.tag { cursor: pointer; min-height: 44px; transition: background-color 0.25s, color 0.25s; }
+button.tag:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+button.tag[aria-pressed='true'] { background: var(--accent); color: var(--bg); }
+
+/* ============================================================
+   Photos
+   ============================================================ */
+.photo-frame { position: relative; overflow: hidden; background: var(--surface); }
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-zoom img { transition: transform 1.1s var(--ease-doux); }
+a:hover .photo-zoom img,
+.photo-zoom:hover img { transform: scale(1.03); }
+
+/* Card lift */
+.card-link { transition: transform 0.4s var(--ease-doux); }
+.card-link:hover { transform: translateY(-2px); }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: var(--color-brun);
+  color: var(--color-creme);
+  padding: 12px 20px;
+}
+.skip-link:focus { top: 16px; }
+
+/* ============================================================
+   Motion: enter animation for pages (template.js) + reduced motion
+   ============================================================ */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-in 0.8s var(--ease-doux) both; }
+
+/* Hero entrance, once on load */
+@keyframes hero-in {
+  /* 0.01, not 0: an element at opacity 0 is not counted as the largest paint (LCP) */
+  from { opacity: 0.01; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in { animation: hero-in 1.2s var(--ease-doux) both; }
+
+/* [data-reveal] elements are hidden only when scripting runs, then GSAP reveals them
+   (Motion.js shows everything if GSAP fails to load). */
+@media (scripting: enabled) {
+  [data-reveal] { opacity: 0; transform: translateY(24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* View transitions (Chrome, Safari 18+): soft cross-fade between routes */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: var(--ease-doux); }
+
+/* Chinese and Hindi: the Latin faces have no glyphs for these scripts, so the
+   Noto fallbacks in --font-serif / --font-sans take over. Adjust rhythm for them. */
+html[lang='zh-Hans'] em,
+html[lang='zh-Hans'] .italic { font-style: normal; }
+html[lang='zh-Hans'] .t-label { letter-spacing: 0.06em; }
+html[lang='zh-Hans'] .t-display,
+html[lang='zh-Hans'] .t-h1,
+html[lang='zh-Hans'] .t-h2 { letter-spacing: 0.02em; line-height: 1.2; }
+html[lang='hi'] .t-label { letter-spacing: 0.02em; text-transform: none; }
+html[lang='hi'] .t-display,
+html[lang='hi'] .t-h1,
+html[lang='hi'] .t-h2,
+html[lang='hi'] .t-h3 { line-height: 1.35; }
+html[lang='hi'] .t-body,
+html[lang='hi'] .t-lede { line-height: 1.8; }

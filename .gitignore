@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# env (secrets: TWENTYFIRST_API_KEY lives in .env.local)
+.env
+.env.local
+.env.*.local
+
+# heavy sources: only the generated WebP / MP4 in public/ are deployed
+Photos/
+photos-source/
+media-source/
+
+# tooling
+.vercel/
+.taste-skill/
+shots/
+*.log
+.DS_Store
+Thumbs.db
+
+.vercel
