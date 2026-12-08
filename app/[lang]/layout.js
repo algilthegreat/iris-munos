@@ -5,6 +5,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ThemeSync from '@/components/ThemeSync';
 import Motion from '@/components/Motion';
+import BackToTop from '@/components/BackToTop';
 import { INDEXING, SITE_URL, asset } from '@/lib/site';
 import { pageMeta, personJsonLd } from '@/lib/seo';
 import { LOCALES, HTML_LANG, isLocale } from '@/i18n/config';
@@ -51,6 +52,7 @@ export default async function RootLayout({ children, params }) {
           {children}
         </main>
         <Footer lang={lang} />
+        <BackToTop label={t.toTop} />
         <Motion />
       </body>
     </html>

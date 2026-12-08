@@ -29,6 +29,7 @@ const fr = {
       elsewhere: 'Ailleurs',
       rights: 'Photographies et vidéos : tous droits réservés.',
     },
+    toTop: 'Revenir en haut de la page',
     newTab: '(nouvel onglet)',
     videos: { title: 'En vidéo', more: 'Toutes les vidéos sur YouTube', play: 'Lire la vidéo', provider: 'YouTube' },
     partnersBand: { pause: 'Pause', play: 'Lecture', pauseLabel: 'Arrêter le défilement des logos', playLabel: 'Relancer le défilement des logos', label: 'Partenaires', title: 'Ils m’accompagnent', text: 'Les institutions qui soutiennent mes créations et mes projets, selon les pays et les années.' },

@@ -27,6 +27,7 @@ const es = {
       elsewhere: 'En otros sitios',
       rights: 'Fotografías y vídeos: todos los derechos reservados.',
     },
+    toTop: 'Volver arriba',
     newTab: '(nueva pestaña)',
     videos: { title: 'En vídeo', more: 'Todos los vídeos en YouTube', play: 'Reproducir el vídeo', provider: 'YouTube' },
     partnersBand: { pause: 'Pausa', play: 'Reproducir', pauseLabel: 'Detener el desfile de logotipos', playLabel: 'Reanudar el desfile de logotipos', label: 'Socios', title: 'Me acompañan', text: 'Las instituciones que apoyan mis creaciones y proyectos, según el país y el año.' },

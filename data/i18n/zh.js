@@ -28,6 +28,7 @@ const zh = {
       elsewhere: '其他平台',
       rights: '照片与视频：版权所有。',
     },
+    toTop: '返回顶部',
     newTab: '（新标签页）',
     videos: { title: '视频', more: '在 YouTube 上观看全部视频', play: '播放视频', provider: 'YouTube' },
     partnersBand: { pause: '暂停', play: '播放', pauseLabel: '停止标志滚动', playLabel: '继续标志滚动', label: '合作伙伴', title: '一路同行的机构', text: '根据不同的国家和年份，支持我的创作与项目的机构。' },

@@ -27,6 +27,7 @@ const en = {
       elsewhere: 'Elsewhere',
       rights: 'Photographs and videos: all rights reserved.',
     },
+    toTop: 'Back to top',
     newTab: '(new tab)',
     videos: { title: 'On video', more: 'All videos on YouTube', play: 'Play the video', provider: 'YouTube' },
     partnersBand: { pause: 'Pause', play: 'Play', pauseLabel: 'Stop the moving logos', playLabel: 'Restart the moving logos', label: 'Partners', title: 'They support my work', text: 'The institutions that support my creations and projects, depending on the country and the year.' },
