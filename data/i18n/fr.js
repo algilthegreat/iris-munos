@@ -16,7 +16,7 @@ const fr = {
     nav: {
       about: 'À propos',
       creations: 'Créations',
-      projets: 'Projets culturels',
+      projets: 'Production culturelle',
       transmission: 'Transmission',
       carnet: 'Carnet de voyage',
       archives: 'Archives',
@@ -116,9 +116,9 @@ const fr = {
     },
     about: {
       metaTitle: 'À propos',
-      metaDesc: 'Chanteuse, comédienne, metteuse en scène et formatrice, Iris Munos vit à Poznań. Elle a fondé L’Iris Création en 2020.',
+      metaDesc: 'Chanteuse, comédienne, metteuse en scène, formatrice et productrice, Iris Munos vit à Poznań. Elle a fondé L’Iris Création en 2020.',
       label: 'À propos',
-      lede: 'Chanteuse, comédienne, metteuse en scène, formatrice.',
+      lede: 'Chanteuse, comédienne, metteuse en scène, formatrice, productrice.',
       bioTitle: 'Mon parcours',
       bio: [
         'Je suis française. Je vis à Poznań, en Pologne.',
@@ -156,12 +156,21 @@ const fr = {
     },
     projets: {
       metaDesc: 'Les Nuits de Pologne, Les Nuits du Monde, Constellation francophone : festivals, résidences et séjours conçus et produits par Iris Munos.',
-      label: 'Projets culturels',
+      label: 'Production culturelle',
       title: 'Concevoir des lieux',
       accent: 'de rencontre',
-      lede: 'Festivals, résidences, séjours. Je les conçois et je les produis, avec des partenaires de chaque pays.',
+      lede: 'Je crée des festivals et je coordonne des événements francophones, culturels et éducatifs. De l’idée au jour J, avec des partenaires de chaque pays.',
       listTitle: '{n} projets,',
       listAccent: 'un même fil',
+      rolesTitle: 'Ce que je produis',
+      rolesAccent: 'de l’idée au jour J',
+      roles: [
+        { title: 'Créer des festivals', text: 'Les Nuits de Pologne, six éditions à Poznań. Les Nuits du Monde, le festival de chanson francophone de la jeunesse.', links: ['les-nuits-de-pologne', 'les-nuits-du-monde'] },
+        { title: 'Coordonner des événements francophones', text: 'Une résidence pour une dizaine d’auteurs-compositeurs. Un webinaire pour 3 000 enseignants de français.', links: ['residence-auteurs-compositeurs', 'les-nuits-a-textes'] },
+        { title: 'Organiser des séjours éducatifs', text: '59 jeunes de France et d’Allemagne réunis à Hérisson en 2026, avec l’OFAJ.', links: ['constellation-francophone'] },
+        { title: 'Produire des tournées', text: 'Brel en Pologne, en Belgique et en France, avec trois musiciens du Burkina Faso.', links: ['et-si-brel-etait-une-femme'] },
+      ],
+      rolesTodo: '[À REMPLACER] Autres festivals et événements coordonnés : nom, lieu, année, partenaires.',
       methodTitle: 'Comment je travaille',
       method: [
         ['Écouter', 'Un établissement, une ville, un groupe de jeunes : je pars de leurs envies.'],

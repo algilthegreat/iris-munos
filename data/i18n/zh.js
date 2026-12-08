@@ -15,7 +15,7 @@ const zh = {
     nav: {
       about: '关于我',
       creations: '作品',
-      projets: '文化项目',
+      projets: '文化制作',
       transmission: '教学传承',
       carnet: '旅行手记',
       archives: '档案',
@@ -114,9 +114,9 @@ const zh = {
     },
     about: {
       metaTitle: '关于我',
-      metaDesc: '伊莉丝·穆诺斯，歌手、演员、导演、培训师，现居波兹南，2020 年创办 L’Iris Création。',
+      metaDesc: '伊莉丝·穆诺斯，歌手、演员、导演、培训师、制作人，现居波兹南，2020 年创办 L’Iris Création。',
       label: '关于我',
-      lede: '歌手、演员、导演、培训师。',
+      lede: '歌手、演员、导演、培训师、制作人。',
       bioTitle: '我的经历',
       bio: [
         '我是法国人，住在波兰的波兹南。',
@@ -154,12 +154,20 @@ const zh = {
     },
     projets: {
       metaDesc: 'Les Nuits de Pologne、Les Nuits du Monde、Constellation francophone：由伊莉丝·穆诺斯策划和制作的音乐节、驻留与研学项目。',
-      label: '文化项目',
+      label: '文化制作',
       title: '打造',
       accent: '相遇之地',
-      lede: '音乐节、驻留、研学。我与各国伙伴一起策划和制作。',
+      lede: '我创办音乐节，统筹法语、文化和教育活动。从构想到落地，与各国伙伴携手完成。',
       listTitle: '{n} 个项目，',
       listAccent: '同一条主线',
+      rolesTitle: '我的制作工作',
+      rolesAccent: '从构想到落地',
+      roles: [
+        { title: '创办音乐节', text: 'Les Nuits de Pologne，在波兹南已举办六届。Les Nuits du Monde，面向青少年的法语歌曲节。', links: ['les-nuits-de-pologne', 'les-nuits-du-monde'] },
+        { title: '统筹法语活动', text: '为十余位词曲作者举办的驻留创作。面向 3000 名法语教师的线上研讨会。', links: ['residence-auteurs-compositeurs', 'les-nuits-a-textes'] },
+        { title: '组织教育研学', text: '2026 年，59 名法国和德国青少年在埃里松相聚，与法德青年办公室合作。', links: ['constellation-francophone'] },
+        { title: '制作巡演', text: '布雷尔巡演波兰、比利时和法国，与三位布基纳法索音乐家同台。', links: ['et-si-brel-etait-une-femme'] },
+      ],
       methodTitle: '我的工作方式',
       method: [
         ['倾听', '一所学校、一座城市、一群年轻人：我从他们的愿望出发。'],

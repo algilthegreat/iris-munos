@@ -1,11 +1,13 @@
 import PageShell from '@/components/PageShell';
 import PageHeader from '@/components/PageHeader';
 import ProjectCard from '@/components/ProjectCard';
+import Link from 'next/link';
 import Photo from '@/components/Photo';
-import { byKind } from '@/data/projects';
+import { byKind, projectPath } from '@/data/projects';
+import { localize } from '@/i18n/config';
 import { pageMeta } from '@/lib/seo';
 import Partners from '@/components/Partners';
-import { getDict, fmt } from '@/i18n';
+import { getDict, fmt, projectText } from '@/i18n';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -25,6 +27,32 @@ export default async function ProjetsCulturels({ params }) {
       <div className="wrap">
         <Photo name="iris-32" lang={lang} priority sizes="(min-width: 1600px) 1440px, 100vw" ratio="21/9" position="50% 35%" parallax />
       </div>
+
+      <section className="section" aria-labelledby="production">
+        <div className="wrap">
+          <h2 id="production" className="t-h2">
+            {p.rolesTitle} <span className="italic text-ocre-clair">{p.rolesAccent}</span>
+          </h2>
+          <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+            {p.roles.map((r) => (
+              <li key={r.title} className="border-t border-(--rule) pt-6" data-reveal>
+                <h3 className="t-h3">{r.title}</h3>
+                <p className="t-muted mt-3">{r.text}</p>
+                <ul className="mt-3">
+                  {r.links.map((slug) => (
+                    <li key={slug}>
+                      <Link href={localize(lang, projectPath({ slug }))} className="link-draw t-accent inline-flex min-h-11 items-center">
+                        {projectText(lang, slug).title} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          {p.rolesTodo && <p className="t-muted mt-10">{p.rolesTodo}</p>}
+        </div>
+      </section>
 
       <section className="section" aria-labelledby="liste">
         <div className="wrap">

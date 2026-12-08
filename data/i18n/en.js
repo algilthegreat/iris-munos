@@ -14,7 +14,7 @@ const en = {
     nav: {
       about: 'About',
       creations: 'Creations',
-      projets: 'Cultural projects',
+      projets: 'Cultural production',
       transmission: 'Teaching',
       carnet: 'Travel journal',
       archives: 'Archives',
@@ -114,9 +114,9 @@ const en = {
     },
     about: {
       metaTitle: 'About',
-      metaDesc: 'Singer, actress, stage director and teacher trainer, Iris Munos lives in Poznań. She founded L’Iris Création in 2020.',
+      metaDesc: 'Singer, actress, stage director, teacher trainer and producer, Iris Munos lives in Poznań. She founded L’Iris Création in 2020.',
       label: 'About',
-      lede: 'Singer, actress, stage director, teacher trainer.',
+      lede: 'Singer, actress, stage director, teacher trainer, producer.',
       bioTitle: 'My story',
       bio: [
         'I am French. I live in Poznań, Poland.',
@@ -154,12 +154,20 @@ const en = {
     },
     projets: {
       metaDesc: 'Les Nuits de Pologne, Les Nuits du Monde, Constellation francophone: festivals, residencies and stays designed and produced by Iris Munos.',
-      label: 'Cultural projects',
+      label: 'Cultural production',
       title: 'Designing places',
       accent: 'for encounter',
-      lede: 'Festivals, residencies, stays. I design and produce them with partners in each country.',
+      lede: 'I create festivals and coordinate French-language, cultural and educational events. From the idea to the day itself, with partners in each country.',
       listTitle: '{n} projects,',
       listAccent: 'one common thread',
+      rolesTitle: 'What I produce',
+      rolesAccent: 'from idea to opening night',
+      roles: [
+        { title: 'Creating festivals', text: 'Les Nuits de Pologne, six editions in Poznań. Les Nuits du Monde, the French-language song festival for young people.', links: ['les-nuits-de-pologne', 'les-nuits-du-monde'] },
+        { title: 'Coordinating French-language events', text: 'A residency for some ten songwriters. A webinar for 3,000 French teachers.', links: ['residence-auteurs-compositeurs', 'les-nuits-a-textes'] },
+        { title: 'Organising educational stays', text: '59 young people from France and Germany together in Hérisson in 2026, with the Franco-German Youth Office.', links: ['constellation-francophone'] },
+        { title: 'Producing tours', text: 'Brel in Poland, Belgium and France, with three musicians from Burkina Faso.', links: ['et-si-brel-etait-une-femme'] },
+      ],
       methodTitle: 'How I work',
       method: [
         ['Listen', 'A school, a town, a group of young people: I start from what they want.'],
